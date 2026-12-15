@@ -3,7 +3,7 @@
     <el-row :gutter="10" style="width: 100%;">
       <el-col :span="4">
         <el-card shadow="hover">
-          <el-aside>
+          <el-aside style="width: 100%;">
             <el-scrollbar>
               <el-input :prefix-icon="search" v-model="filterText" placeholder="请输入部门名称" clearable size="default" style="width: 80%;"/>
               <el-tree

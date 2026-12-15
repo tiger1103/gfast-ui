@@ -287,17 +287,32 @@ export default defineComponent({
 
     /** 重置密码按钮操作 */
     const handleEditPass = ()=> {
-      ElMessageBox.prompt('请输入"' + state.personalForm.nickname + '"的新密码', "提示", {
-        confirmButtonText: "确定",
-        cancelButtonText: "取消"
-      }).then(({ value }) => {
-        if(!value || value==''){
-          ElMessage.success('密码不能为空');
+      ElMessageBox.prompt('请输入当前密码', '身份验证', {
+        confirmButtonText: '下一步',
+        cancelButtonText: '取消',
+        inputType: 'password',
+        inputPlaceholder: '请输入当前密码'
+      }).then(({ value: oldPassword }) => {
+        if(!oldPassword || oldPassword==''){
+          ElMessage.warning('原密码不能为空');
           return
         }
-        resetPwdPersonal({password:value}).then(() => {
-          ElMessage.success("修改成功，新密码是：" + value);
-        });
+        ElMessageBox.prompt('请输入"' + state.personalForm.nickname + '"的新密码', "提示", {
+          confirmButtonText: "确定",
+          cancelButtonText: "取消",
+          inputType: 'password',
+          inputPlaceholder: '请输入新密码'
+        }).then(({ value }) => {
+          if(!value || value==''){
+            ElMessage.warning('密码不能为空');
+            return
+          }
+          resetPwdPersonal({oldPassword:oldPassword, password:value}).then(() => {
+            ElMessage.success("密码修改成功，请重新登录");
+            Session.clear();
+            window.location.href = '/';
+          });
+        }).catch(() => {});
       }).catch(() => {});
     };
     // 初始化用户数据
